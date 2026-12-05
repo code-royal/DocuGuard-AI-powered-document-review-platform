@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — DocuGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="94007d07c6b71113===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-subtle': '#F2F4F9',
+        'on-surface-subtle': '#172033',
+        'primary': '#315EFB',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#2347C5',
+        'on-primary-dark': '#FFFFFF',
+        'soft-blue': '#EEF2FF',
+        'on-soft-blue': '#154CEB',
+        'main-text': '#172033',
+        'secondary-text': '#697386',
+        'border': '#E8EBF2',
+        'border-strong': '#D0D7E5',
+        'high-risk': '#E5484D',
+        'high-risk-bg': '#FFEDEB',
+        'on-high-risk': '#3B000B',
+        'medium-risk': '#E9A23B',
+        'medium-risk-bg': '#FFEEDD',
+        'on-medium-risk': '#603C00',
+        'low-risk': '#269B72',
+        'low-risk-bg': '#E8F7F1',
+        'on-low-risk': '#00291D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.45px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.22px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '600' }],
+        'stat-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'stat-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-background text-main-text font-body min-h-screen antialiased">
+
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left Branding Panel -->
+    <aside class="lg:col-span-5 bg-surface border-b lg:border-b-0 lg:border-r border-border p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <div>
+        <a href="#" class="inline-flex items-center gap-2.5">
+          <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 5.5C7 4.11929 8.11929 3 9.5 3H18.5L24 8.5V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M18 3V9H24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M7 14V25.5C7 26.8807 8.11929 28 9.5 28H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M11 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M11 16H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M21.5 15L27 17.2V21.8C27 25.3 24.6 28.2 21.5 29.2C18.4 28.2 16 25.3 16 21.8V17.2L21.5 15Z" fill="#EEF2FF" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M19.5 21.8L21 23.3L23.8 20.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-main-text">DocuGuard</span>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-lg max-w-md">
+        <h1 class="font-headline text-headline-lg text-main-text text-balance">
+          Make every signature an informed decision.
+        </h1>
+        <p class="font-body text-body-md text-secondary-text text-pretty">
+          Review leases, job offers, and loan agreements with AI-assisted clause detection and plain-English risk summaries.
+        </p>
+
+        <!-- Minimal Document & Security Illustration -->
+        <div class="bg-background border border-border rounded-lg p-gutter-lg">
+          <svg viewBox="0 0 320 180" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Document security verification illustration">
+            <rect x="28" y="18" width="168" height="144" rx="12" fill="#FFFFFF" stroke="#E8EBF2" stroke-width="1.5"></rect>
+            <rect x="48" y="38" width="76" height="8" rx="4" fill="#172033" fill-opacity="0.16"></rect>
+            <rect x="48" y="56" width="124" height="6" rx="3" fill="#E8EBF2"></rect>
+            <rect x="48" y="70" width="112" height="6" rx="3" fill="#E8EBF2"></rect>
+            <rect x="44" y="88" width="136" height="22" rx="6" fill="#FFEDEB" stroke="#E5484D" stroke-opacity="0.4"></rect>
+            <rect x="52" y="96" width="96" height="6" rx="3" fill="#E5484D" fill-opacity="0.6"></rect>
+            <rect x="44" y="118" width="136" height="22" rx="6" fill="#E8F7F1" stroke="#269B72" stroke-opacity="0.4"></rect>
+            <rect x="52" y="126" width="84" height="6" rx="3" fill="#269B72" fill-opacity="0.6"></rect>
+            <path d="M238 46L278 62V95C278 120.5 260.5 141.5 238 148C215.5 141.5 198 120.5 198 95V62L238 46Z" fill="#EEF2FF" stroke="#315EFB" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M223 95L233 105L254 84" stroke="#315EFB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+      </div>
+
+      <p class="font-body text-body-sm text-secondary-text">
+        Understand Before You Sign. · End-to-end encrypted workspace
+      </p>
+    </aside>
+
+    <!-- Right Auth Form Panel -->
+    <main class="lg:col-span-7 flex items-center justify-center p-gutter-md sm:p-gutter-xl">
+      <div class="w-full max-w-md bg-surface border border-border rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm">
+        <!-- Auth Mode Switcher -->
+        <div class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+          <div>
+            <h2 id="auth-heading" class="font-headline text-headline-md text-main-text">Sign in to DocuGuard</h2>
+            <p class="font-body text-body-sm text-secondary-text">Access your saved reports and document vault.</p>
+          </div>
+        </div>
+
+        <!-- Google Sign-in -->
+        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface text-main-text border border-border hover:bg-surface-subtle transition-colors duration-state-change mb-gutter-md">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue with Google</span>
+        </button>
+
+        <div class="relative flex items-center justify-center my-gutter-md">
+          <div class="w-full border-t border-border"></div>
+          <span class="px-3 bg-surface font-body text-body-sm text-secondary-text shrink-0">or continue with email</span>
+          <div class="w-full border-t border-border"></div>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+          <!-- Email Input -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-main-text">Email address</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-secondary-text pointer-events-none">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </span>
+              <input type="email" value="maya.lin@stanford.edu" placeholder="you@university.edu" inputmode="email" class="w-full rounded border border-border bg-surface pl-9 pr-3 py-2.5 font-body text-body-md text-main-text placeholder:text-secondary-text/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <!-- Password Input -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-main-text">Password</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-secondary-text pointer-events-none">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+              </span>
+              <input id="password-input" type="password" value="••••••••••••" autocomplete="current-password" class="w-full rounded border border-border bg-surface pl-9 pr-10 py-2.5 font-body text-body-md text-main-text placeholder:text-secondary-text/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+              <button type="button" onclick="const i = document.getElementById(&#39;password-input&#39;); i.type = i.type === &#39;password&#39; ? &#39;text&#39; : &#39;password&#39;;" aria-label="Toggle password visibility" class="absolute right-3 text-secondary-text hover:text-main-text">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </label>
+
+          <!-- Remember me & Forgot password -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-secondary-text">Remember me</span>
+            </label>
+            <a href="#forgot-password" class="font-label text-label-md text-primary hover:text-primary-dark">Forgot password?</a>
+          </div>
+
+          <!-- Sign In CTA -->
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <p class="mt-gutter-lg pt-gutter-md border-t border-border text-center font-body text-body-sm text-secondary-text">
+          New to DocuGuard? <a href="#create-account" class="font-label text-label-md text-primary hover:text-primary-dark">Create an account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

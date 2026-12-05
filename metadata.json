@@ -1,0 +1,6 @@
+{
+  "name": "DocuGuard",
+  "description": "Understand Before You Sign. AI-powered contract and agreement risk analysis, side-by-side clause highlighting, and contextual document assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

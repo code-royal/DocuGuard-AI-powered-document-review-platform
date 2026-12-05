@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Analysis Report — DocuGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="94007d07c6b71113===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-subtle': '#F2F4F9',
+        'on-surface-subtle': '#172033',
+        'primary': '#315EFB',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#2347C5',
+        'on-primary-dark': '#FFFFFF',
+        'soft-blue': '#EEF2FF',
+        'on-soft-blue': '#154CEB',
+        'main-text': '#172033',
+        'secondary-text': '#697386',
+        'border': '#E8EBF2',
+        'border-strong': '#D0D7E5',
+        'high-risk': '#E5484D',
+        'high-risk-bg': '#FFEDEB',
+        'on-high-risk': '#3B000B',
+        'medium-risk': '#E9A23B',
+        'medium-risk-bg': '#FFEEDD',
+        'on-medium-risk': '#603C00',
+        'low-risk': '#269B72',
+        'low-risk-bg': '#E8F7F1',
+        'on-low-risk': '#00291D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.45px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.22px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '600' }],
+        'stat-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'stat-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-background text-main-text font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-main-text/30 z-30 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="#" class="inline-flex items-center gap-2.5">
+            <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M7 5.5C7 4.11929 8.11929 3 9.5 3H18.5L24 8.5V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M18 3V9H24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M7 14V25.5C7 26.8807 8.11929 28 9.5 28H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M11 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 16H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M21.5 15L27 17.2V21.8C27 25.3 24.6 28.2 21.5 29.2C18.4 28.2 16 25.3 16 21.8V17.2L21.5 15Z" fill="#EEF2FF" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M19.5 21.8L21 23.3L23.8 20.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-main-text">DocuGuard</span>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-secondary-text hover:text-main-text">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Sidebar" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span>Overview</span>
+          </a>
+          <a href="#analyse" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="file-plus-2" class="w-4 h-4 shrink-0"></i>
+            <span>Analyse Document</span>
+          </a>
+          <a href="#documents" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-soft-blue text-on-soft-blue font-label text-label-lg">
+            <i data-lucide="folder-open" class="w-4 h-4 shrink-0"></i>
+            <span>My Documents</span>
+          </a>
+          <a href="#history" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+            <span>Analysis History</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-border flex flex-col gap-gutter-sm">
+        <a href="#help" class="flex items-center gap-3 px-3 py-2 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="help-circle" class="w-4 h-4 shrink-0"></i>
+          <span>Help &amp; Support</span>
+        </a>
+        <div class="flex items-center gap-2.5 px-2 py-2 rounded bg-background border border-border">
+          <div class="w-8 h-8 rounded-full bg-soft-blue text-on-soft-blue flex items-center justify-center font-label text-label-sm shrink-0">ML</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-main-text truncate">Maya Lin</p>
+            <p class="font-body text-label-sm text-secondary-text truncate">maya.lin@stanford.edu</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="toggleSidebar(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-border text-main-text hover:bg-background">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <a href="#history" class="inline-flex items-center gap-1.5 font-label text-label-md text-secondary-text hover:text-main-text">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </a>
+          <span class="text-border-strong">/</span>
+          <span class="font-label text-label-md text-main-text truncate">Oakwood_Apartments_Lease_2026.pdf</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="#viewer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface border border-border text-main-text hover:bg-background font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="columns-2" class="w-4 h-4 text-primary"></i>
+            <span>Document Viewer</span>
+          </a>
+          <a href="#assistant" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded bg-soft-blue text-on-soft-blue hover:bg-soft-blue/80 font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+            <span>Ask DocuGuard</span>
+          </a>
+          <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-dark transition-colors duration-state-change">
+            <i data-lucide="download" aria-hidden="true" class="w-4 h-4"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download Report</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Report Header -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-main-text">Document Analysis Report</h1>
+            <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1 font-body text-body-sm text-secondary-text">
+              <span class="inline-flex items-center gap-1.5 text-main-text font-medium">
+                <i data-lucide="file-text" class="w-4 h-4 text-primary"></i>
+                Oakwood_Apartments_Lease_2026.pdf
+              </span>
+              <span>·</span>
+              <span>Category: <strong class="text-main-text font-medium">Rental Agreement</strong></span>
+              <span>·</span>
+              <span class="tabular-nums">Analysed: Dec 04, 2026</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Overall Risk Score & Risk Overview Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Overall Risk Card -->
+          <article class="lg:col-span-5 bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col sm:flex-row items-center gap-gutter-lg">
+            <div class="relative w-32 h-32 flex items-center justify-center shrink-0">
+              <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120" aria-label="Risk score 78 out of 100">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#E8EBF2" stroke-width="11"></circle>
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#E5484D" stroke-width="11" stroke-dasharray="301.6" stroke-dashoffset="66.35" stroke-linecap="round"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-stat text-stat-lg text-main-text tabular-nums">78</span>
+                <span class="font-label text-label-sm text-secondary-text">/ 100</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm text-center sm:text-left">
+              <div class="flex items-center justify-center sm:justify-start gap-2">
+                <span data-component-id="badge-high-risk" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-high-risk-bg text-on-high-risk border border-high-risk/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-high-risk" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">High Risk</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-main-text">
+                This lease contains <strong>3 high-impact clauses</strong> that expose you to sudden rent increases and deposit forfeiture. Negotiate revisions before signing.
+              </p>
+            </div>
+          </article>
+
+          <!-- Risk Overview & Distribution Chart -->
+          <article class="lg:col-span-7 bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-main-text">Risk Overview</h2>
+              <span class="font-body text-body-sm text-secondary-text tabular-nums">15 total findings</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <div class="p-3 rounded bg-high-risk-bg/60 border border-high-risk/20">
+                <p class="font-label text-label-sm text-on-high-risk">High-Risk Findings</p>
+                <p class="font-stat text-stat-md text-main-text tabular-nums mt-1">3</p>
+              </div>
+              <div class="p-3 rounded bg-medium-risk-bg/60 border border-medium-risk/20">
+                <p class="font-label text-label-sm text-on-medium-risk">Medium-Risk Findings</p>
+                <p class="font-stat text-stat-md text-main-text tabular-nums mt-1">4</p>
+              </div>
+              <div class="p-3 rounded bg-low-risk-bg/60 border border-low-risk/20">
+                <p class="font-label text-label-sm text-on-low-risk">Low-Risk Findings</p>
+                <p class="font-stat text-stat-md text-main-text tabular-nums mt-1">8</p>
+              </div>
+            </div>
+
+            <!-- Clean Segmented Distribution Bar -->
+            <div class="flex flex-col gap-1.5">
+              <div class="w-full h-3 rounded-full overflow-hidden flex gap-0.5 bg-background">
+                <div class="h-full bg-high-risk" style="width: 20%" title="High Risk: 3 (20%)"></div>
+                <div class="h-full bg-medium-risk" style="width: 26.7%" title="Medium Risk: 4 (27%)"></div>
+                <div class="h-full bg-low-risk" style="width: 53.3%" title="Low Risk: 8 (53%)"></div>
+              </div>
+              <div class="flex items-center justify-between font-body text-label-sm text-secondary-text tabular-nums">
+                <span>20% High</span>
+                <span>27% Medium</span>
+                <span>53% Low</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Findings Section -->
+        <section class="flex flex-col gap-gutter-md">
+          <!-- Filter Tabs -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-border pb-gutter-sm">
+            <div role="tablist" aria-label="Filter findings by risk level" class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" role="tab" aria-selected="true" onclick="filterFindings(&#39;all&#39;, this)" class="tab-btn px-3.5 py-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+                All Findings <span class="ml-1 tabular-nums">(15)</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" onclick="filterFindings(&#39;high&#39;, this)" class="tab-btn px-3.5 py-2 rounded bg-surface border border-border text-secondary-text hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+                High Risk <span class="ml-1 tabular-nums">(3)</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" onclick="filterFindings(&#39;medium&#39;, this)" class="tab-btn px-3.5 py-2 rounded bg-surface border border-border text-secondary-text hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+                Medium Risk <span class="ml-1 tabular-nums">(4)</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" onclick="filterFindings(&#39;low&#39;, this)" class="tab-btn px-3.5 py-2 rounded bg-surface border border-border text-secondary-text hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+                Low Risk <span class="ml-1 tabular-nums">(8)</span>
+              </button>
+            </div>
+            <a href="#viewer" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-primary-dark">
+              <i data-lucide="highlighter" class="w-4 h-4"></i>
+              <span>Inspect all in Document Viewer</span>
+            </a>
+          </div>
+
+          <!-- Expandable Finding Cards -->
+          <div id="findings-list" class="flex flex-col gap-gutter-md">
+            <!-- Finding 1: Unrestricted Rent Increase (Expanded) -->
+            <article data-risk="high" class="finding-card bg-surface border border-high-risk/40 rounded-md shadow-sm overflow-hidden">
+              <button type="button" onclick="toggleFinding(this)" aria-expanded="true" class="w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-background/60 transition-colors duration-state-change">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-high-risk-bg text-on-high-risk border border-high-risk/30 font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-high-risk"></span>HIGH
+                  </span>
+                  <h3 class="font-headline text-headline-sm text-main-text">Unrestricted Rent Increase</h3>
+                  <span class="font-body text-body-sm text-secondary-text">Section 4.2 · Page 1</span>
+                </div>
+                <i data-lucide="chevron-up" class="chevron-icon w-5 h-5 text-secondary-text shrink-0"></i>
+              </button>
+
+              <div class="finding-body px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-border flex flex-col gap-gutter-md">
+                <div class="bg-high-risk-bg/40 border border-high-risk/20 rounded p-gutter-md">
+                  <p class="font-label text-label-sm text-on-high-risk uppercase mb-1">Original Clause</p>
+                  <p class="font-body text-body-md text-main-text italic">
+                    &#34;The landlord may increase rent at any time without prior notice.&#34;
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <p class="font-label text-label-md text-main-text">AI Explanation</p>
+                    <p class="font-body text-body-md text-secondary-text">
+                      This clause gives the landlord broad discretion to increase rent without specifying a notice period or clear conditions.
+                    </p>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <p class="font-label text-label-md text-main-text">Why It Matters</p>
+                    <p class="font-body text-body-md text-secondary-text">
+                      You may face unexpected financial obligations mid-lease without time to budget or relocate.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="bg-soft-blue/60 border border-primary/20 rounded p-gutter-md flex flex-col gap-1">
+                  <p class="font-label text-label-md text-on-soft-blue inline-flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>Suggested Action
+                  </p>
+                  <p class="font-body text-body-md text-main-text">
+                    Ask for a defined notice period (e.g., 60 days written notice) and clear rent adjustment conditions capped at lease renewal.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="font-label text-label-md text-main-text">Questions to Ask</p>
+                  <ul class="flex flex-col gap-1.5 font-body text-body-sm text-secondary-text">
+                    <li class="flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4 text-primary shrink-0"></i>How much notice will be provided before any rent adjustment?</li>
+                    <li class="flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4 text-primary shrink-0"></i>Is there an annual percentage limit on rent increases?</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Finding 2: Non-refundable security deposit -->
+            <article data-risk="high" class="finding-card bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+              <button type="button" onclick="toggleFinding(this)" aria-expanded="false" class="w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-background/60 transition-colors duration-state-change">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-high-risk-bg text-on-high-risk border border-high-risk/30 font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-high-risk"></span>HIGH
+                  </span>
+                  <h3 class="font-headline text-headline-sm text-main-text">Non-Refundable Security Deposit</h3>
+                  <span class="font-body text-body-sm text-secondary-text">Section 5.1 · Page 2</span>
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon w-5 h-5 text-secondary-text shrink-0"></i>
+              </button>
+
+              <div class="finding-body hidden px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-border flex flex-col gap-gutter-md">
+                <div class="bg-high-risk-bg/40 border border-high-risk/20 rounded p-gutter-md">
+                  <p class="font-label text-label-sm text-on-high-risk uppercase mb-1">Original Clause</p>
+                  <p class="font-body text-body-md text-main-text italic">
+                    &#34;The $2,400 security deposit shall be retained in full as an administrative and turnover fee upon lease expiration.&#34;
+                  </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div>
+                    <p class="font-label text-label-md text-main-text">AI Explanation</p>
+                    <p class="font-body text-body-md text-secondary-text">Reclassifies a refundable security deposit into an automatic non-refundable fee regardless of apartment condition.</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-md text-main-text">Why It Matters</p>
+                    <p class="font-body text-body-md text-secondary-text">You lose $2,400 even if you leave the property spotless, and this may conflict with local tenant-protection laws.</p>
+                  </div>
+                </div>
+                <div class="bg-soft-blue/60 border border-primary/20 rounded p-gutter-md">
+                  <p class="font-label text-label-md text-on-soft-blue mb-1">Suggested Action</p>
+                  <p class="font-body text-body-md text-main-text">Request itemized deduction rules and a 21-day return timeline for the refundable deposit.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Finding 3: Unclear termination conditions -->
+            <article data-risk="medium" class="finding-card bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+              <button type="button" onclick="toggleFinding(this)" aria-expanded="false" class="w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-background/60 transition-colors duration-state-change">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-medium-risk-bg text-on-medium-risk border border-medium-risk/30 font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-medium-risk"></span>MEDIUM
+                  </span>
+                  <h3 class="font-headline text-headline-sm text-main-text">Unclear Termination Conditions</h3>
+                  <span class="font-body text-body-sm text-secondary-text">Section 8.3 · Page 2</span>
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon w-5 h-5 text-secondary-text shrink-0"></i>
+              </button>
+
+              <div class="finding-body hidden px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-border flex flex-col gap-gutter-md">
+                <div class="bg-medium-risk-bg/40 border border-medium-risk/20 rounded p-gutter-md">
+                  <p class="font-label text-label-sm text-on-medium-risk uppercase mb-1">Original Clause</p>
+                  <p class="font-body text-body-md text-main-text italic">
+                    &#34;Early termination by Tenant requires Landlord&#39;s sole written approval and payment of all remaining rent or applicable fees.&#34;
+                  </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div>
+                    <p class="font-label text-label-md text-main-text">AI Explanation</p>
+                    <p class="font-body text-body-md text-secondary-text">Leaves early exit fees undefined and gives no objective criteria for approval or subleasing.</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-md text-main-text">Why It Matters</p>
+                    <p class="font-body text-body-md text-secondary-text">If you need to move for a job or internship, you could remain liable for every remaining month of rent.</p>
+                  </div>
+                </div>
+                <div class="bg-soft-blue/60 border border-primary/20 rounded p-gutter-md">
+                  <p class="font-label text-label-md text-on-soft-blue mb-1">Suggested Action</p>
+                  <p class="font-body text-body-md text-main-text">Negotiate a capped break-lease fee (typically 1–2 months&#39; rent) and explicit permission to assign or sublet.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Finding 4: Missing maintenance responsibilities -->
+            <article data-risk="medium" class="finding-card bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+              <button type="button" onclick="toggleFinding(this)" aria-expanded="false" class="w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-background/60 transition-colors duration-state-change">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-medium-risk-bg text-on-medium-risk border border-medium-risk/30 font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-medium-risk"></span>MEDIUM
+                  </span>
+                  <h3 class="font-headline text-headline-sm text-main-text">Missing Maintenance Responsibilities</h3>
+                  <span class="font-body text-body-sm text-secondary-text">Section 10.1 · Page 3</span>
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon w-5 h-5 text-secondary-text shrink-0"></i>
+              </button>
+
+              <div class="finding-body hidden px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-border flex flex-col gap-gutter-md">
+                <div class="bg-medium-risk-bg/40 border border-medium-risk/20 rounded p-gutter-md">
+                  <p class="font-label text-label-sm text-on-medium-risk uppercase mb-1">Original Clause</p>
+                  <p class="font-body text-body-md text-main-text italic">
+                    &#34;Tenant shall maintain the premises and all appliances in good working order at Tenant&#39;s own expense.&#34;
+                  </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div>
+                    <p class="font-label text-label-md text-main-text">AI Explanation</p>
+                    <p class="font-body text-body-md text-secondary-text">Omits landlord responsibility for structural repairs, plumbing, heating, and major appliance failures.</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-md text-main-text">Why It Matters</p>
+                    <p class="font-body text-body-md text-secondary-text">You could be billed for expensive HVAC, refrigerator, or plumbing repairs caused by normal wear and tear.</p>
+                  </div>
+                </div>
+                <div class="bg-soft-blue/60 border border-primary/20 rounded p-gutter-md">
+                  <p class="font-label text-label-md text-on-soft-blue mb-1">Suggested Action</p>
+                  <p class="font-body text-body-md text-main-text">Add a clause stating Landlord handles structural, plumbing, electrical, and major appliance repairs not caused by tenant negligence.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Finding 5: Standard Utility Allocation (Low Risk) -->
+            <article data-risk="low" class="finding-card bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+              <button type="button" onclick="toggleFinding(this)" aria-expanded="false" class="w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-background/60 transition-colors duration-state-change">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-low-risk-bg text-on-low-risk border border-low-risk/30 font-label text-label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-low-risk"></span>LOW
+                  </span>
+                  <h3 class="font-headline text-headline-sm text-main-text">Standard Utility &amp; Water Allocation</h3>
+                  <span class="font-body text-body-sm text-secondary-text">Section 6.1 · Page 2</span>
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon w-5 h-5 text-secondary-text shrink-0"></i>
+              </button>
+
+              <div class="finding-body hidden px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-border flex flex-col gap-gutter-md">
+                <p class="font-body text-body-md text-secondary-text">
+                  Water and trash collection are covered by the landlord; electricity and internet are billed directly to the tenant. This matches standard residential lease terms.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+    function toggleFinding(btn) {
+      const body = btn.nextElementSibling;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      body.classList.toggle('hidden');
+    }
+    function filterFindings(risk, tabBtn) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.setAttribute('aria-selected', 'false');
+        b.className = 'tab-btn px-3.5 py-2 rounded bg-surface border border-border text-secondary-text hover:text-main-text font-label text-label-md transition-colors duration-state-change';
+      });
+      tabBtn.setAttribute('aria-selected', 'true');
+      tabBtn.className = 'tab-btn px-3.5 py-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+      document.querySelectorAll('.finding-card').forEach(card => {
+        if (risk === 'all' || card.dataset.risk === risk) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

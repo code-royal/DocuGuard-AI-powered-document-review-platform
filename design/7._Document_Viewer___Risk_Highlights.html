@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Viewer &amp; Risk Highlights — DocuGuard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="94007d07c6b71113===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-subtle': '#F2F4F9',
+        'on-surface-subtle': '#172033',
+        'primary': '#315EFB',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#2347C5',
+        'on-primary-dark': '#FFFFFF',
+        'soft-blue': '#EEF2FF',
+        'on-soft-blue': '#154CEB',
+        'main-text': '#172033',
+        'secondary-text': '#697386',
+        'border': '#E8EBF2',
+        'border-strong': '#D0D7E5',
+        'high-risk': '#E5484D',
+        'high-risk-bg': '#FFEDEB',
+        'on-high-risk': '#3B000B',
+        'medium-risk': '#E9A23B',
+        'medium-risk-bg': '#FFEEDD',
+        'on-medium-risk': '#603C00',
+        'low-risk': '#269B72',
+        'low-risk-bg': '#E8F7F1',
+        'on-low-risk': '#00291D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.45px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.22px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '600' }],
+        'stat-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'stat-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-background text-main-text font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-main-text/30 z-30 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="#" class="inline-flex items-center gap-2.5">
+            <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M7 5.5C7 4.11929 8.11929 3 9.5 3H18.5L24 8.5V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M18 3V9H24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M7 14V25.5C7 26.8807 8.11929 28 9.5 28H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M11 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 16H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M21.5 15L27 17.2V21.8C27 25.3 24.6 28.2 21.5 29.2C18.4 28.2 16 25.3 16 21.8V17.2L21.5 15Z" fill="#EEF2FF" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M19.5 21.8L21 23.3L23.8 20.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-main-text">DocuGuard</span>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-secondary-text hover:text-main-text">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Sidebar" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span>Overview</span>
+          </a>
+          <a href="#analyse" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="file-plus-2" class="w-4 h-4 shrink-0"></i>
+            <span>Analyse Document</span>
+          </a>
+          <a href="#documents" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-soft-blue text-on-soft-blue font-label text-label-lg">
+            <i data-lucide="folder-open" class="w-4 h-4 shrink-0"></i>
+            <span>My Documents</span>
+          </a>
+          <a href="#history" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+            <span>Analysis History</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-border flex flex-col gap-gutter-sm">
+        <a href="#help" class="flex items-center gap-3 px-3 py-2 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="help-circle" class="w-4 h-4 shrink-0"></i>
+          <span>Help &amp; Support</span>
+        </a>
+        <div class="flex items-center gap-2.5 px-2 py-2 rounded bg-background border border-border">
+          <div class="w-8 h-8 rounded-full bg-soft-blue text-on-soft-blue flex items-center justify-center font-label text-label-sm shrink-0">ML</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-main-text truncate">Maya Lin</p>
+            <p class="font-body text-label-sm text-secondary-text truncate">maya.lin@stanford.edu</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Contextual Bar -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-border px-gutter-md lg:px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="toggleSidebar(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-border text-main-text hover:bg-background">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <a href="#report" class="inline-flex items-center gap-1.5 font-label text-label-md text-secondary-text hover:text-main-text">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Report</span>
+          </a>
+          <span class="text-border-strong">/</span>
+          <h1 class="font-headline text-title-md text-main-text truncate">Oakwood_Apartments_Lease_2026.pdf</h1>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-high-risk-bg text-on-high-risk font-label text-label-sm tabular-nums">78/100 High Risk</span>
+        </div>
+
+        <!-- Viewer Toolbar: Search, Zoom, Page Nav -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-secondary-text absolute left-2.5 pointer-events-none"></i>
+            <input type="search" placeholder="Search document..." aria-label="Search document" class="w-44 sm:w-52 rounded border border-border bg-background pl-8 pr-2.5 py-1.5 font-body text-body-sm text-main-text placeholder:text-secondary-text focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="inline-flex items-center border border-border rounded bg-surface">
+            <button type="button" aria-label="Zoom out" class="p-1.5 text-secondary-text hover:text-main-text border-r border-border">
+              <i data-lucide="zoom-out" class="w-4 h-4"></i>
+            </button>
+            <span class="px-2.5 font-label text-label-sm text-main-text tabular-nums">100%</span>
+            <button type="button" aria-label="Zoom in" class="p-1.5 text-secondary-text hover:text-main-text border-l border-border">
+              <i data-lucide="zoom-in" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="inline-flex items-center border border-border rounded bg-surface">
+            <button type="button" aria-label="Previous page" class="p-1.5 text-secondary-text hover:text-main-text border-r border-border">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <span class="px-2.5 font-label text-label-sm text-main-text tabular-nums">Page 1 of 3</span>
+            <button type="button" aria-label="Next page" class="p-1.5 text-secondary-text hover:text-main-text border-l border-border">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Side-by-Side Split Workspace -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left Panel: Original Document Preview -->
+        <section aria-label="Original document preview" class="lg:col-span-7 bg-surface border border-border rounded-md p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+            <span class="font-label text-label-sm text-secondary-text uppercase">Original Document Preview</span>
+            <div class="flex items-center gap-3 font-body text-label-sm text-secondary-text">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-high-risk"></span>High</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-medium-risk"></span>Medium</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-low-risk"></span>Low</span>
+            </div>
+          </div>
+
+          <div class="font-body text-body-md text-main-text leading-relaxed flex flex-col gap-gutter-md">
+            <div class="text-center pb-gutter-sm border-b border-border">
+              <h2 class="font-headline text-headline-sm text-main-text">RESIDENTIAL LEASE AGREEMENT</h2>
+              <p class="font-body text-body-sm text-secondary-text">Oakwood Properties LLC · Unit 4B, 1420 Oakwood Ave</p>
+            </div>
+
+            <p>
+              <strong>1. Parties and Premises.</strong> This Residential Lease Agreement (&#34;Agreement&#34;) is entered into on December 1, 2026, between Oakwood Properties LLC (&#34;Landlord&#34;) and Maya Lin (&#34;Tenant&#34;) for the residential unit located at 1420 Oakwood Avenue, Apt 4B.
+            </p>
+
+            <p>
+              <strong>4. Rent &amp; Adjustments.</strong> Tenant agrees to pay monthly base rent of $2,400 due on the 1st of each calendar month.
+              <mark id="clause-1" class="clause-mark bg-high-risk-bg text-on-high-risk px-1 py-0.5 rounded-sm border-b-2 border-high-risk ring-2 ring-high-risk/40">
+                4.2 The landlord may increase rent at any time without prior notice.
+              </mark>
+              Late payments received after the 5th day shall incur a $75 administrative charge.
+            </p>
+
+            <p>
+              <strong>5. Security Deposit.</strong> Upon execution of this Agreement, Tenant shall remit a security deposit of $2,400.
+              <mark id="clause-2" class="clause-mark bg-high-risk-bg text-on-high-risk px-1 py-0.5 rounded-sm border-b-2 border-high-risk">
+                5.1 The $2,400 security deposit shall be retained in full as an administrative and turnover fee upon lease expiration.
+              </mark>
+            </p>
+
+            <p>
+              <strong>6. Utilities.</strong>
+              <mark id="clause-5" class="clause-mark bg-low-risk-bg text-on-low-risk px-1 py-0.5 rounded-sm border-b-2 border-low-risk">
+                6.1 Landlord shall provide water, municipal trash, and recycling services. Tenant shall establish and pay electricity and internet accounts directly.
+              </mark>
+            </p>
+
+            <p>
+              <strong>8. Early Termination.</strong>
+              <mark id="clause-3" class="clause-mark bg-medium-risk-bg text-on-medium-risk px-1 py-0.5 rounded-sm border-b-2 border-medium-risk">
+                8.3 Early termination by Tenant requires Landlord&#39;s sole written approval and payment of all remaining rent or applicable fees.
+              </mark>
+            </p>
+
+            <p>
+              <strong>10. Repairs &amp; Maintenance.</strong>
+              <mark id="clause-4" class="clause-mark bg-medium-risk-bg text-on-medium-risk px-1 py-0.5 rounded-sm border-b-2 border-medium-risk">
+                10.1 Tenant shall maintain the premises and all appliances in good working order at Tenant&#39;s own expense.
+              </mark>
+            </p>
+          </div>
+        </section>
+
+        <!-- Right Panel: AI Findings -->
+        <aside aria-label="AI findings panel" class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-sm text-main-text whitespace-nowrap">AI Findings (5)</h2>
+            <span class="font-body text-body-sm text-secondary-text">Click a card to locate clause</span>
+          </div>
+
+          <!-- Selected Finding Card -->
+          <article onclick="selectClause(&#39;clause-1&#39;, this)" class="finding-selector cursor-pointer bg-surface border-2 border-primary rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-main-text">Unrestricted Rent Increase</h3>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-high-risk-bg text-on-high-risk font-label text-label-sm">HIGH RISK</span>
+            </div>
+            <p class="font-body text-body-sm text-secondary-text">
+              Gives the landlord broad discretion to raise rent with no notice period or cap.
+            </p>
+            <div class="pt-2 border-t border-border font-body text-body-sm text-main-text">
+              <strong class="text-primary font-medium">Suggested action:</strong> Request a 60-day written notice period and cap adjustments to lease renewal.
+            </div>
+          </article>
+
+          <article onclick="selectClause(&#39;clause-2&#39;, this)" class="finding-selector cursor-pointer bg-surface border border-border hover:border-border-strong rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-main-text">Non-Refundable Security Deposit</h3>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-high-risk-bg text-on-high-risk font-label text-label-sm">HIGH RISK</span>
+            </div>
+            <p class="font-body text-body-sm text-secondary-text">
+              Automatically forfeits your $2,400 deposit as a turnover fee regardless of unit condition.
+            </p>
+            <div class="pt-2 border-t border-border font-body text-body-sm text-main-text">
+              <strong class="text-primary font-medium">Suggested action:</strong> Require itemized damage deductions and a 21-day refund clause.
+            </div>
+          </article>
+
+          <article onclick="selectClause(&#39;clause-3&#39;, this)" class="finding-selector cursor-pointer bg-surface border border-border hover:border-border-strong rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-main-text">Unclear Termination Conditions</h3>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-medium-risk-bg text-on-medium-risk font-label text-label-sm">MEDIUM RISK</span>
+            </div>
+            <p class="font-body text-body-sm text-secondary-text">
+              Early exit requires sole landlord approval with no capped break-lease fee.
+            </p>
+            <div class="pt-2 border-t border-border font-body text-body-sm text-main-text">
+              <strong class="text-primary font-medium">Suggested action:</strong> Define a fixed early-termination fee or sublease right.
+            </div>
+          </article>
+
+          <article onclick="selectClause(&#39;clause-4&#39;, this)" class="finding-selector cursor-pointer bg-surface border border-border hover:border-border-strong rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-main-text">Missing Maintenance Responsibilities</h3>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-medium-risk-bg text-on-medium-risk font-label text-label-sm">MEDIUM RISK</span>
+            </div>
+            <p class="font-body text-body-sm text-secondary-text">
+              Shifts all appliance and unit repair costs onto the tenant without wear-and-tear exclusions.
+            </p>
+            <div class="pt-2 border-t border-border font-body text-body-sm text-main-text">
+              <strong class="text-primary font-medium">Suggested action:</strong> Assign structural and major appliance repairs to the landlord.
+            </div>
+          </article>
+
+          <article onclick="selectClause(&#39;clause-5&#39;, this)" class="finding-selector cursor-pointer bg-surface border border-border hover:border-border-strong rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-main-text">Standard Utility Allocation</h3>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-low-risk-bg text-on-low-risk font-label text-label-sm">LOW RISK</span>
+            </div>
+            <p class="font-body text-body-sm text-secondary-text">
+              Water and trash included; electricity and internet paid by tenant. Fair market standard.
+            </p>
+          </article>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+    function selectClause(clauseId, card) {
+      document.querySelectorAll('.finding-selector').forEach(el => {
+        el.classList.remove('border-2', 'border-primary');
+        el.classList.add('border', 'border-border');
+      });
+      card.classList.remove('border', 'border-border');
+      card.classList.add('border-2', 'border-primary');
+
+      document.querySelectorAll('.clause-mark').forEach(m => {
+        m.classList.remove('ring-2', 'ring-primary');
+      });
+      const target = document.getElementById(clauseId);
+      if (target) {
+        target.classList.add('ring-2', 'ring-primary');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  </script>
+
+
+</body></html>

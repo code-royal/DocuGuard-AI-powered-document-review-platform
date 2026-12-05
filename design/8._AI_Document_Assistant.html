@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask DocuGuard — AI Document Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="94007d07c6b71113===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-subtle': '#F2F4F9',
+        'on-surface-subtle': '#172033',
+        'primary': '#315EFB',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#2347C5',
+        'on-primary-dark': '#FFFFFF',
+        'soft-blue': '#EEF2FF',
+        'on-soft-blue': '#154CEB',
+        'main-text': '#172033',
+        'secondary-text': '#697386',
+        'border': '#E8EBF2',
+        'border-strong': '#D0D7E5',
+        'high-risk': '#E5484D',
+        'high-risk-bg': '#FFEDEB',
+        'on-high-risk': '#3B000B',
+        'medium-risk': '#E9A23B',
+        'medium-risk-bg': '#FFEEDD',
+        'on-medium-risk': '#603C00',
+        'low-risk': '#269B72',
+        'low-risk-bg': '#E8F7F1',
+        'on-low-risk': '#00291D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.45px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.22px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '600' }],
+        'stat-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'stat-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-background text-main-text font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-main-text/30 z-30 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-screen bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="#" class="inline-flex items-center gap-2.5">
+            <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M7 5.5C7 4.11929 8.11929 3 9.5 3H18.5L24 8.5V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M18 3V9H24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M7 14V25.5C7 26.8807 8.11929 28 9.5 28H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M11 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 16H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M21.5 15L27 17.2V21.8C27 25.3 24.6 28.2 21.5 29.2C18.4 28.2 16 25.3 16 21.8V17.2L21.5 15Z" fill="#EEF2FF" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M19.5 21.8L21 23.3L23.8 20.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-main-text">DocuGuard</span>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-secondary-text hover:text-main-text">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Sidebar" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span>Overview</span>
+          </a>
+          <a href="#analyse" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="file-plus-2" class="w-4 h-4 shrink-0"></i>
+            <span>Analyse Document</span>
+          </a>
+          <a href="#documents" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-soft-blue text-on-soft-blue font-label text-label-lg">
+            <i data-lucide="folder-open" class="w-4 h-4 shrink-0"></i>
+            <span>My Documents</span>
+          </a>
+          <a href="#history" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+            <span>Analysis History</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-border flex flex-col gap-gutter-sm">
+        <a href="#help" class="flex items-center gap-3 px-3 py-2 rounded text-secondary-text hover:bg-background hover:text-main-text font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="help-circle" class="w-4 h-4 shrink-0"></i>
+          <span>Help &amp; Support</span>
+        </a>
+        <div class="flex items-center gap-2.5 px-2 py-2 rounded bg-background border border-border">
+          <div class="w-8 h-8 rounded-full bg-soft-blue text-on-soft-blue flex items-center justify-center font-label text-label-sm shrink-0">ML</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-main-text truncate">Maya Lin</p>
+            <p class="font-body text-label-sm text-secondary-text truncate">maya.lin@stanford.edu</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="toggleSidebar(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-border text-main-text hover:bg-background">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <a href="#report" class="inline-flex items-center gap-1.5 font-label text-label-md text-secondary-text hover:text-main-text">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Analysis Report</span>
+          </a>
+          <span class="text-border-strong">/</span>
+          <span class="font-label text-label-md text-main-text truncate">Oakwood_Apartments_Lease_2026.pdf</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="#viewer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface border border-border text-main-text hover:bg-background font-label text-label-md">
+            <i data-lucide="columns-2" class="w-4 h-4 text-primary"></i>
+            <span>View Document</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left Context Card -->
+        <aside class="lg:col-span-4 bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-secondary-text uppercase">Active Document</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-high-risk-bg text-on-high-risk font-label text-label-sm tabular-nums">78/100 High Risk</span>
+          </div>
+          <div>
+            <h2 class="font-title text-title-md text-main-text">Oakwood_Apartments_Lease_2026.pdf</h2>
+            <p class="font-body text-body-sm text-secondary-text">Rental Agreement · 3 pages · 15 clauses</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-border flex flex-col gap-gutter-xs">
+            <p class="font-label text-label-sm text-secondary-text uppercase">Flagged Topics</p>
+            <button type="button" onclick="insertPrompt(&#39;Why is the rent increase clause risky?&#39;)" class="text-left px-3 py-2 rounded bg-background hover:bg-soft-blue/50 border border-border font-body text-body-sm text-main-text transition-colors duration-state-change">
+              Section 4.2 — Unrestricted Rent Increase
+            </button>
+            <button type="button" onclick="insertPrompt(&#39;Can a security deposit be non-refundable?&#39;)" class="text-left px-3 py-2 rounded bg-background hover:bg-soft-blue/50 border border-border font-body text-body-sm text-main-text transition-colors duration-state-change">
+              Section 5.1 — Non-Refundable Deposit
+            </button>
+            <button type="button" onclick="insertPrompt(&#39;What happens if I need to end the lease early?&#39;)" class="text-left px-3 py-2 rounded bg-background hover:bg-soft-blue/50 border border-border font-body text-body-sm text-main-text transition-colors duration-state-change">
+              Section 8.3 — Early Termination
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Chat Interface -->
+        <section class="lg:col-span-8 bg-surface border border-border rounded-md shadow-sm flex flex-col">
+          <!-- Chat Header -->
+          <div class="p-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded bg-soft-blue text-on-soft-blue flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h1 class="font-headline text-headline-sm text-main-text">Ask DocuGuard</h1>
+                <p class="font-body text-body-sm text-secondary-text">Have questions about your agreement? Let&#39;s break it down.</p>
+              </div>
+            </div>
+            <span class="font-body text-label-sm text-secondary-text">Grounded in your lease</span>
+          </div>
+
+          <!-- Messages Feed -->
+          <div id="chat-feed" class="p-gutter-lg flex flex-col gap-gutter-md min-h-[380px]">
+            <!-- AI Welcome Message -->
+            <div class="flex items-start gap-gutter-sm max-w-2xl">
+              <div class="w-7 h-7 rounded bg-soft-blue text-on-soft-blue flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              </div>
+              <div class="bg-background border border-border rounded-md p-gutter-md flex flex-col gap-1.5">
+                <p class="font-body text-body-md text-main-text">
+                  I&#39;ve reviewed <strong>Oakwood_Apartments_Lease_2026.pdf</strong>. Ask me about any section, financial obligation, or how to phrase a question to your landlord.
+                </p>
+              </div>
+            </div>
+
+            <!-- User Message -->
+            <div class="flex items-start justify-end gap-gutter-sm">
+              <div class="bg-primary text-on-primary rounded-md p-gutter-md max-w-xl">
+                <p class="font-body text-body-md">Why is this clause risky?</p>
+              </div>
+            </div>
+
+            <!-- AI Detailed Response -->
+            <div class="flex items-start gap-gutter-sm max-w-2xl">
+              <div class="w-7 h-7 rounded bg-soft-blue text-on-soft-blue flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              </div>
+              <div class="bg-background border border-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-main-text">
+                  <strong>Section 4.2</strong> states: <em>&#34;The landlord may increase rent at any time without prior notice.&#34;</em>
+                </p>
+                <p class="font-body text-body-md text-secondary-text">
+                  Normally, fixed-term leases lock your monthly rent ($2,400) for the full 12-month period. Without a notice requirement or rate cap, your housing cost could rise mid-lease with zero warning.
+                </p>
+                <div class="pt-2 border-t border-border font-body text-body-sm text-main-text">
+                  <strong class="text-primary font-medium">Recommended reply to landlord:</strong> &#34;Could we update Section 4.2 so rent remains fixed during the 12-month term, with 60 days&#39; written notice before any renewal adjustment?&#34;
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Suggested Questions + Input -->
+          <div class="p-gutter-lg border-t border-border bg-background/50 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="font-label text-label-sm text-secondary-text mr-1">Suggested:</span>
+              <button type="button" onclick="insertPrompt(&#39;Why is this clause risky?&#39;)" class="px-2.5 py-1 rounded bg-surface border border-border hover:border-primary font-body text-body-sm text-main-text transition-colors duration-state-change">Why is this clause risky?</button>
+              <button type="button" onclick="insertPrompt(&#39;Explain this in simple language.&#39;)" class="px-2.5 py-1 rounded bg-surface border border-border hover:border-primary font-body text-body-sm text-main-text transition-colors duration-state-change">Explain this in simple language.</button>
+              <button type="button" onclick="insertPrompt(&#39;What should I ask my landlord?&#39;)" class="px-2.5 py-1 rounded bg-surface border border-border hover:border-primary font-body text-body-sm text-main-text transition-colors duration-state-change">What should I ask my landlord?</button>
+              <button type="button" onclick="insertPrompt(&#39;Summarise my financial obligations.&#39;)" class="px-2.5 py-1 rounded bg-surface border border-border hover:border-primary font-body text-body-sm text-main-text transition-colors duration-state-change">Summarise my financial obligations.</button>
+            </div>
+
+            <form onsubmit="sendMessage(event)" class="flex items-center gap-gutter-sm">
+              <input id="chat-input" type="text" placeholder="Ask a question about this document..." aria-label="Ask a question about this document" class="flex-1 rounded border border-border bg-surface px-3.5 py-2.5 font-body text-body-md text-main-text placeholder:text-secondary-text/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-dark transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Send</span>
+                <i data-lucide="send" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+    function insertPrompt(text) {
+      const input = document.getElementById('chat-input');
+      input.value = text;
+      input.focus();
+    }
+    function sendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const feed = document.getElementById('chat-feed');
+      const bubble = document.createElement('div');
+      bubble.className = 'flex items-start justify-end gap-gutter-sm';
+      bubble.innerHTML = `<div class="bg-primary text-on-primary rounded-md p-gutter-md max-w-xl"><p class="font-body text-body-md"></p></div>`;
+      bubble.querySelector('p').textContent = text;
+      feed.appendChild(bubble);
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>

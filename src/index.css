@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --dg-background: #F8F9FC;
+  --dg-surface: #FFFFFF;
+  --dg-surface-subtle: #F2F4F9;
+  --dg-primary: #315EFB;
+  --dg-primary-dark: #2347C5;
+  --dg-on-primary: #FFFFFF;
+  --dg-soft-blue: #EEF2FF;
+  --dg-on-soft-blue: #154CEB;
+  --dg-main-text: #172033;
+  --dg-secondary-text: #697386;
+  --dg-border: #E8EBF2;
+  --dg-border-strong: #D0D7E5;
+  --dg-high-risk: #E5484D;
+  --dg-high-risk-bg: #FFEDEB;
+  --dg-on-high-risk: #3B000B;
+  --dg-medium-risk: #E9A23B;
+  --dg-medium-risk-bg: #FFEEDD;
+  --dg-on-medium-risk: #603C00;
+  --dg-low-risk: #269B72;
+  --dg-low-risk-bg: #E8F7F1;
+  --dg-on-low-risk: #00291D;
+}
+
+.dark {
+  --dg-background: #0B1120;
+  --dg-surface: #111827;
+  --dg-surface-subtle: #1E293B;
+  --dg-primary: #4D77FF;
+  --dg-primary-dark: #315EFB;
+  --dg-on-primary: #FFFFFF;
+  --dg-soft-blue: #172554;
+  --dg-on-soft-blue: #93C5FD;
+  --dg-main-text: #F1F5F9;
+  --dg-secondary-text: #94A3B8;
+  --dg-border: #1F2937;
+  --dg-border-strong: #334155;
+  --dg-high-risk: #F87171;
+  --dg-high-risk-bg: #3B1219;
+  --dg-on-high-risk: #FECACA;
+  --dg-medium-risk: #FBBF24;
+  --dg-medium-risk-bg: #3A250A;
+  --dg-on-medium-risk: #FDE68A;
+  --dg-low-risk: #34D399;
+  --dg-low-risk-bg: #0B3325;
+  --dg-on-low-risk: #A7F3D0;
+}
+
+@theme {
+  --color-background: var(--dg-background);
+  --color-on-background: var(--dg-main-text);
+  --color-surface: var(--dg-surface);
+  --color-on-surface: var(--dg-main-text);
+  --color-surface-subtle: var(--dg-surface-subtle);
+  --color-on-surface-subtle: var(--dg-main-text);
+  --color-primary: var(--dg-primary);
+  --color-on-primary: var(--dg-on-primary);
+  --color-primary-dark: var(--dg-primary-dark);
+  --color-on-primary-dark: var(--dg-on-primary);
+  --color-soft-blue: var(--dg-soft-blue);
+  --color-on-soft-blue: var(--dg-on-soft-blue);
+  --color-main-text: var(--dg-main-text);
+  --color-secondary-text: var(--dg-secondary-text);
+  --color-border: var(--dg-border);
+  --color-border-strong: var(--dg-border-strong);
+  --color-high-risk: var(--dg-high-risk);
+  --color-high-risk-bg: var(--dg-high-risk-bg);
+  --color-on-high-risk: var(--dg-on-high-risk);
+  --color-medium-risk: var(--dg-medium-risk);
+  --color-medium-risk-bg: var(--dg-medium-risk-bg);
+  --color-on-medium-risk: var(--dg-on-medium-risk);
+  --color-low-risk: var(--dg-low-risk);
+  --color-low-risk-bg: var(--dg-low-risk-bg);
+  --color-on-low-risk: var(--dg-on-low-risk);
+
+  --font-display: "Manrope", sans-serif;
+  --font-headline: "Manrope", sans-serif;
+  --font-title: "Manrope", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-stat: "Plus Jakarta Sans", sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--dg-background);
+    color: var(--dg-main-text);
+  }
+}
+
+@keyframes scanLine {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(72px);
+  }
+}
+
+.animate-scan {
+  animation: scanLine 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan {
+    animation: none;
+  }
+}

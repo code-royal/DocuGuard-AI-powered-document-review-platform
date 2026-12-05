@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuGuard — Understand Before You Sign</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="94007d07c6b71113===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-subtle': '#F2F4F9',
+        'on-surface-subtle': '#172033',
+        'primary': '#315EFB',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#2347C5',
+        'on-primary-dark': '#FFFFFF',
+        'soft-blue': '#EEF2FF',
+        'on-soft-blue': '#154CEB',
+        'main-text': '#172033',
+        'secondary-text': '#697386',
+        'border': '#E8EBF2',
+        'border-strong': '#D0D7E5',
+        'high-risk': '#E5484D',
+        'high-risk-bg': '#FFEDEB',
+        'on-high-risk': '#3B000B',
+        'medium-risk': '#E9A23B',
+        'medium-risk-bg': '#FFEEDD',
+        'on-medium-risk': '#603C00',
+        'low-risk': '#269B72',
+        'low-risk-bg': '#E8F7F1',
+        'on-low-risk': '#00291D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'stat': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.45px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.22px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '600' }],
+        'stat-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'stat-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-background text-main-text font-body min-h-screen antialiased">
+
+  <!-- Top Marketing Navbar -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-border">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#" class="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M7 5.5C7 4.11929 8.11929 3 9.5 3H18.5L24 8.5V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M18 3V9H24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M7 14V25.5C7 26.8807 8.11929 28 9.5 28H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M11 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M11 16H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M21.5 15L27 17.2V21.8C27 25.3 24.6 28.2 21.5 29.2C18.4 28.2 16 25.3 16 21.8V17.2L21.5 15Z" fill="#EEF2FF" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="M19.5 21.8L21 23.3L23.8 20.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-main-text">DocuGuard</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#features" class="font-label text-label-md text-secondary-text hover:text-main-text transition-colors duration-state-change">Features</a>
+        <a href="#how-it-works" class="font-label text-label-md text-secondary-text hover:text-main-text transition-colors duration-state-change">How It Works</a>
+        <a href="#supported" class="font-label text-label-md text-secondary-text hover:text-main-text transition-colors duration-state-change">Supported Documents</a>
+        <a href="#security" class="font-label text-label-md text-secondary-text hover:text-main-text transition-colors duration-state-change">About</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#login" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded font-label text-label-lg text-main-text hover:bg-surface-subtle transition-colors duration-state-change">
+          Login
+        </a>
+        <a href="#get-started" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-dark transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="py-section lg:py-20 bg-surface border-b border-border">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-sm bg-soft-blue text-on-soft-blue border border-primary/20">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Understand Before You Sign.</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-main-text text-balance">
+            Don&#39;t Sign What You Don&#39;t Understand.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-secondary-text text-pretty max-w-prose">
+            Analyse your documents with AI. Detect suspicious clauses, uncover hidden risks, and understand what you&#39;re agreeing to before you sign.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#analyse" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-dark transition-colors duration-state-change">
+              <i data-lucide="file-search" aria-hidden="true" class="w-4 h-4"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyse Your Document</span>
+            </a>
+            <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface text-main-text border border-border hover:bg-surface-subtle hover:border-border-strong transition-colors duration-state-change">
+              <i data-lucide="play-circle" aria-hidden="true" class="w-4 h-4 text-primary"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">See How It Works</span>
+            </a>
+          </div>
+
+          <!-- Trust Indicators -->
+          <div class="pt-gutter-md border-t border-border grid grid-cols-3 gap-gutter-md">
+            <div>
+              <p class="font-stat text-title-md text-main-text tabular-nums">12,400+</p>
+              <p class="font-body text-body-sm text-secondary-text">Agreements reviewed</p>
+            </div>
+            <div>
+              <p class="font-stat text-title-md text-main-text tabular-nums">&lt; 15 sec</p>
+              <p class="font-body text-body-sm text-secondary-text">Average scan time</p>
+            </div>
+            <div>
+              <p class="font-stat text-title-md text-main-text">AES-256</p>
+              <p class="font-body text-body-sm text-secondary-text">Encrypted &amp; private</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Mockup of DocuGuard Analysis Dashboard -->
+        <div class="lg:col-span-7">
+          <div class="bg-background border border-border rounded-lg p-gutter-md sm:p-gutter-lg shadow-sm">
+            <!-- Mockup Window Header -->
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-md border-b border-border">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded bg-soft-blue text-on-soft-blue inline-flex items-center justify-center">
+                  <i data-lucide="file-text" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <p class="font-label text-label-md text-main-text">Oakwood_Apartments_Lease_2026.pdf</p>
+                  <p class="font-body text-body-sm text-secondary-text">Rental Agreement · 15 clauses inspected</p>
+                </div>
+              </div>
+              <span data-component-id="badge-high-risk" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-high-risk-bg text-on-high-risk border border-high-risk/30 shrink-0 whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-high-risk" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">High Risk</span>
+              </span>
+            </div>
+
+            <!-- Mockup Split Preview -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md">
+              <!-- Score Card -->
+              <div class="sm:col-span-5 bg-surface border border-border rounded-md p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-sm">
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                  <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#E8EBF2" stroke-width="10"></circle>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#E5484D" stroke-width="10" stroke-dasharray="251.2" stroke-dashoffset="55.3" stroke-linecap="round"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="font-stat text-stat-md text-main-text tabular-nums">78</span>
+                    <span class="font-label text-label-sm text-secondary-text">/ 100</span>
+                  </div>
+                </div>
+                <p class="font-title text-title-md text-main-text">Overall Risk Score</p>
+                <div class="w-full grid grid-cols-3 gap-gutter-xs pt-gutter-xs border-t border-border">
+                  <div>
+                    <p class="font-stat text-label-lg text-on-high-risk tabular-nums">3</p>
+                    <p class="font-body text-label-sm text-secondary-text">High</p>
+                  </div>
+                  <div>
+                    <p class="font-stat text-label-lg text-on-medium-risk tabular-nums">4</p>
+                    <p class="font-body text-label-sm text-secondary-text">Medium</p>
+                  </div>
+                  <div>
+                    <p class="font-stat text-label-lg text-on-low-risk tabular-nums">8</p>
+                    <p class="font-body text-label-sm text-secondary-text">Low</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Highlighted Findings Preview -->
+              <div class="sm:col-span-7 flex flex-col gap-gutter-sm">
+                <div class="bg-surface border border-high-risk/40 rounded-md p-gutter-md">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="font-title text-title-md text-main-text">Unrestricted Rent Increase</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-high-risk-bg text-on-high-risk font-label text-label-sm">HIGH</span>
+                  </div>
+                  <p class="font-body text-body-sm text-secondary-text mb-2">
+                    &#34;The landlord may increase rent at any time without prior notice.&#34;
+                  </p>
+                  <p class="font-label text-label-sm text-primary inline-flex items-center gap-1">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Suggested: Request 60-day notice &amp; annual cap
+                  </p>
+                </div>
+
+                <div class="bg-surface border border-border rounded-md p-gutter-md">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="font-title text-title-md text-main-text">Non-Refundable Deposit</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-high-risk-bg text-on-high-risk font-label text-label-sm">HIGH</span>
+                  </div>
+                  <p class="font-body text-body-sm text-secondary-text">
+                    Security deposit forfeiture lacks itemised damage criteria.
+                  </p>
+                </div>
+
+                <div class="bg-surface border border-border rounded-md p-gutter-md">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-main-text">Unclear Termination Terms</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-medium-risk-bg text-on-medium-risk font-label text-label-sm">MEDIUM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-section bg-background border-b border-border">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg text-main-text mb-gutter-sm">How DocuGuard Works</h2>
+          <p class="font-body text-body-lg text-secondary-text">
+            Three straightforward steps from raw contract PDF to plain-English clarity.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-soft-blue text-on-soft-blue inline-flex items-center justify-center">
+              <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-headline text-headline-sm text-main-text">1. Upload your agreement</h3>
+            <p class="font-body text-body-md text-secondary-text">
+              Drop any PDF, DOCX, or TXT contract up to 10 MB. Your document is encrypted in transit and never used to train public models.
+            </p>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-soft-blue text-on-soft-blue inline-flex items-center justify-center">
+              <i data-lucide="scan-search" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-headline text-headline-sm text-main-text">2. AI clause-by-clause analysis</h3>
+            <p class="font-body text-body-md text-secondary-text">
+              DocuGuard extracts obligations, fees, renewal traps, and one-sided liabilities, scoring each clause by risk severity.
+            </p>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-soft-blue text-on-soft-blue inline-flex items-center justify-center">
+              <i data-lucide="message-square-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-headline text-headline-sm text-main-text">3. Understand &amp; negotiate</h3>
+            <p class="font-body text-body-md text-secondary-text">
+              Inspect highlighted text side-by-side, read plain-language explanations, and get exact questions to ask before you sign.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-section bg-surface border-b border-border">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg text-main-text mb-gutter-sm">Built for confident decisions</h2>
+          <p class="font-body text-body-lg text-secondary-text">
+            Every feature focuses on helping non-lawyers spot what actually matters.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-background border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <i data-lucide="gauge" class="w-5 h-5 text-primary"></i>
+            <h3 class="font-title text-title-md text-main-text">Risk Score &amp; Breakdown</h3>
+            <p class="font-body text-body-md text-secondary-text">Instant 0–100 risk index with High, Medium, and Low finding counts.</p>
+          </article>
+
+          <article class="bg-background border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <i data-lucide="highlighter" class="w-5 h-5 text-primary"></i>
+            <h3 class="font-title text-title-md text-main-text">Side-by-Side Highlighter</h3>
+            <p class="font-body text-body-md text-secondary-text">Click any finding to jump directly to its highlighted clause in the original document.</p>
+          </article>
+
+          <article class="bg-background border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <i data-lucide="help-circle" class="w-5 h-5 text-primary"></i>
+            <h3 class="font-title text-title-md text-main-text">Actionable Questions</h3>
+            <p class="font-body text-body-md text-secondary-text">Tailored questions you can send directly to your landlord, employer, or lender.</p>
+          </article>
+
+          <article class="bg-background border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <i data-lucide="bot" class="w-5 h-5 text-primary"></i>
+            <h3 class="font-title text-title-md text-main-text">Contextual AI Assistant</h3>
+            <p class="font-body text-body-md text-secondary-text">Ask follow-up questions about any clause and get answers grounded in your document.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Document Types & Privacy -->
+    <section id="supported" class="py-section bg-background border-b border-border">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-7">
+          <h2 class="font-headline text-headline-lg text-main-text mb-gutter-sm">Supported Document Types</h2>
+          <p class="font-body text-body-md text-secondary-text mb-gutter-lg">
+            Purpose-built risk models tuned for the agreements people sign most often.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="bg-surface border border-border rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span class="w-9 h-9 rounded bg-soft-blue text-on-soft-blue inline-flex items-center justify-center shrink-0">
+                <i data-lucide="home" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text">Rental Agreements</h3>
+                <p class="font-body text-body-sm text-secondary-text">Leases, subleases, deposit terms, and repair duties.</p>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span class="w-9 h-9 rounded bg-soft-blue text-on-soft-blue inline-flex items-center justify-center shrink-0">
+                <i data-lucide="briefcase" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text">Employment Contracts</h3>
+                <p class="font-body text-body-sm text-secondary-text">Offer letters, non-competes, IP, and severance terms.</p>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span class="w-9 h-9 rounded bg-soft-blue text-on-soft-blue inline-flex items-center justify-center shrink-0">
+                <i data-lucide="landmark" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text">Loan Agreements</h3>
+                <p class="font-body text-body-sm text-secondary-text">APR triggers, prepayment penalties, and default clauses.</p>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span class="w-9 h-9 rounded bg-soft-blue text-on-soft-blue inline-flex items-center justify-center shrink-0">
+                <i data-lucide="file-signature" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text">Business &amp; Freelance</h3>
+                <p class="font-body text-body-sm text-secondary-text">NDAs, MSAs, payment terms, and liability caps.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="security" class="lg:col-span-5 bg-surface border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-10 h-10 rounded bg-low-risk-bg text-on-low-risk inline-flex items-center justify-center">
+              <i data-lucide="lock" class="w-5 h-5"></i>
+            </div>
+            <h2 class="font-headline text-headline-md text-main-text">Privacy &amp; Security First</h2>
+            <p class="font-body text-body-md text-secondary-text">
+              Your agreements stay yours. DocuGuard processes files in isolated memory, strips personal identifiers before analysis, and lets you delete documents permanently with one click.
+            </p>
+          </div>
+          <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-main-text">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-low-risk shrink-0"></i>
+              Zero third-party model training on uploaded files
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-low-risk shrink-0"></i>
+              TLS 1.3 in transit and AES-256 encryption at rest
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-low-risk shrink-0"></i>
+              Auto-purge option after report download
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-section bg-surface">
+      <div class="max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg text-center flex flex-col items-center gap-gutter-md">
+        <h2 class="font-headline text-headline-lg text-main-text text-balance">
+          Ready to review your next agreement?
+        </h2>
+        <p class="font-body text-body-lg text-secondary-text max-w-xl">
+          Upload a contract or try our interactive sample rental agreement in seconds.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+          <a href="#analyse" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-dark transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyse Your Document</span>
+          </a>
+          <a href="#sample" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface text-main-text border border-border hover:bg-surface-subtle transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Try Sample Lease</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-background border-t border-border py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-2">
+        <span class="font-headline text-title-md text-main-text">DocuGuard</span>
+        <span class="font-body text-body-sm text-secondary-text">— Understand Before You Sign.</span>
+      </div>
+      <p class="font-body text-body-sm text-secondary-text">
+        © 2026 DocuGuard Inc. Informational risk analysis, not formal legal advice.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body></html>

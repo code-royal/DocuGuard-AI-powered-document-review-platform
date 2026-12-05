@@ -1,0 +1,294 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and privacy preferences isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display name of the user.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the user.",
+          "maxLength": 254
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Account plan or role subtitle.",
+          "maxLength": 120
+        },
+        "initials": {
+          "type": "string",
+          "description": "Two-letter avatar initials.",
+          "maxLength": 4
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile avatar URL from Google Sign-In.",
+          "maxLength": 1000
+        },
+        "twoFactorEnabled": {
+          "type": "boolean"
+        },
+        "autoDelete24h": {
+          "type": "boolean"
+        },
+        "redactPii": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "fullName",
+        "email",
+        "subtitle",
+        "initials",
+        "twoFactorEnabled",
+        "autoDelete24h",
+        "redactPii",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnalyzedDocument": {
+      "title": "AnalyzedDocument",
+      "description": "An uploaded agreement and its AI-generated clause risk analysis.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "fileSizeLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Rental Agreement",
+            "Employment Contract",
+            "Loan Agreement",
+            "Business Agreement",
+            "Other"
+          ]
+        },
+        "analysedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "analysedTimestamp": {
+          "type": "number"
+        },
+        "overallScore": {
+          "type": "number"
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["High", "Medium", "Low"]
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "pageCount": {
+          "type": "number"
+        },
+        "totalClausesInspected": {
+          "type": "number"
+        },
+        "documentTitle": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "documentSubtitle": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sections": {
+          "type": "array"
+        },
+        "findings": {
+          "type": "array"
+        },
+        "counts": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "fileName",
+        "fileSizeLabel",
+        "category",
+        "analysedAt",
+        "analysedTimestamp",
+        "overallScore",
+        "riskLevel",
+        "summary",
+        "pageCount",
+        "totalClausesInspected",
+        "documentTitle",
+        "documentSubtitle",
+        "sections",
+        "findings",
+        "counts",
+        "createdAt"
+      ]
+    },
+    "ActivityItem": {
+      "title": "ActivityItem",
+      "description": "Audit log item recorded when a user analyses or exports a document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "icon": {
+          "type": "string",
+          "enum": ["alert", "download", "check", "upload"]
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["high", "blue", "low"]
+        },
+        "titleText": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "documentName": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "timestamp": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "documentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "icon",
+        "tone",
+        "titleText",
+        "timestamp",
+        "createdAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "AI Document Assistant conversation message scoped to a user's document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "documentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "quoteRef": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "recommendedReply": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "timestamp": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "documentId",
+        "role",
+        "content",
+        "timestamp",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and privacy preferences owned by the authenticated user."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/AnalyzedDocument" },
+      "description": "Analysed documents owned by the user."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityItem" },
+      "description": "Document analysis and export activity history owned by the user."
+    },
+    "/users/{userId}/documents/{docId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "AI Document Assistant messages for a specific analysed document."
+    }
+  }
+}

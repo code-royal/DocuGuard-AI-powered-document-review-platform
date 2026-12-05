@@ -1,0 +1,283 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'ownerId',
+        'fullName',
+        'email',
+        'subtitle',
+        'initials',
+        'twoFactorEnabled',
+        'autoDelete24h',
+        'redactPii',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerId',
+        'fullName',
+        'email',
+        'subtitle',
+        'initials',
+        'photoUrl',
+        'twoFactorEnabled',
+        'autoDelete24h',
+        'redactPii',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+      && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+      && data.subtitle is string && data.subtitle.size() <= 120
+      && data.initials is string && data.initials.size() >= 1 && data.initials.size() <= 4
+      && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 1000))
+      && data.twoFactorEnabled is bool
+      && data.autoDelete24h is bool
+      && data.redactPii is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidAnalyzedDocument(data, userId, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'fileName',
+        'fileSizeLabel',
+        'category',
+        'analysedAt',
+        'analysedTimestamp',
+        'overallScore',
+        'riskLevel',
+        'summary',
+        'pageCount',
+        'totalClausesInspected',
+        'documentTitle',
+        'documentSubtitle',
+        'sections',
+        'findings',
+        'counts',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'fileName',
+        'fileSizeLabel',
+        'category',
+        'analysedAt',
+        'analysedTimestamp',
+        'overallScore',
+        'riskLevel',
+        'summary',
+        'pageCount',
+        'totalClausesInspected',
+        'documentTitle',
+        'documentSubtitle',
+        'sections',
+        'findings',
+        'counts',
+        'createdAt'
+      ])
+      && data.id is string && data.id == docId && isValidId(data.id)
+      && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+      && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 260
+      && data.fileSizeLabel is string && data.fileSizeLabel.size() >= 1 && data.fileSizeLabel.size() <= 40
+      && data.category in [
+        'Rental Agreement',
+        'Employment Contract',
+        'Loan Agreement',
+        'Business Agreement',
+        'Other'
+      ]
+      && data.analysedAt is string && data.analysedAt.size() >= 1 && data.analysedAt.size() <= 40
+      && data.analysedTimestamp is number && data.analysedTimestamp > 0
+      && data.overallScore is number && data.overallScore >= 0 && data.overallScore <= 100
+      && data.riskLevel in ['High', 'Medium', 'Low']
+      && data.summary is string && data.summary.size() <= 4000
+      && data.pageCount is number && data.pageCount >= 1 && data.pageCount <= 2000
+      && data.totalClausesInspected is number && data.totalClausesInspected >= 0 && data.totalClausesInspected <= 500
+      && data.documentTitle is string && data.documentTitle.size() <= 300
+      && data.documentSubtitle is string && data.documentSubtitle.size() <= 300
+      && data.sections is list && data.sections.size() <= 100
+      && (data.sections.size() == 0 || data.sections[0] is map)
+      && data.findings is list && data.findings.size() <= 50
+      && (data.findings.size() == 0 || data.findings[0] is map)
+      && data.counts is map
+      && data.counts.keys().hasAll(['high', 'medium', 'low'])
+      && data.counts.keys().hasOnly(['high', 'medium', 'low'])
+      && data.counts.high is number && data.counts.high >= 0
+      && data.counts.medium is number && data.counts.medium >= 0
+      && data.counts.low is number && data.counts.low >= 0
+      && data.createdAt is timestamp;
+    }
+
+    function isValidActivityItem(data, userId, activityId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'icon',
+        'tone',
+        'titleText',
+        'timestamp',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'icon',
+        'tone',
+        'titleText',
+        'documentName',
+        'timestamp',
+        'documentId',
+        'createdAt'
+      ])
+      && data.id is string && data.id == activityId && isValidId(data.id)
+      && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+      && data.icon in ['alert', 'download', 'check', 'upload']
+      && data.tone in ['high', 'blue', 'low']
+      && data.titleText is string && data.titleText.size() >= 1 && data.titleText.size() <= 400
+      && (!('documentName' in data) || (data.documentName is string && data.documentName.size() <= 260))
+      && data.timestamp is string && data.timestamp.size() >= 1 && data.timestamp.size() <= 80
+      && (!('documentId' in data) || (data.documentId is string && isValidId(data.documentId)))
+      && data.createdAt is timestamp;
+    }
+
+    function isValidChatMessage(data, userId, docId, messageId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'documentId',
+        'role',
+        'content',
+        'timestamp',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'documentId',
+        'role',
+        'content',
+        'quoteRef',
+        'recommendedReply',
+        'timestamp',
+        'createdAt'
+      ])
+      && data.id is string && data.id == messageId && isValidId(data.id)
+      && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+      && data.documentId is string && data.documentId == docId && isValidId(data.documentId)
+      && data.role in ['user', 'assistant']
+      && data.content is string && data.content.size() >= 1 && data.content.size() <= 8000
+      && (!('quoteRef' in data) || (data.quoteRef is string && data.quoteRef.size() <= 2000))
+      && (!('recommendedReply' in data) || (data.recommendedReply is string && data.recommendedReply.size() <= 2000))
+      && data.timestamp is string && data.timestamp.size() >= 1 && data.timestamp.size() <= 40
+      && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName',
+          'email',
+          'subtitle',
+          'initials',
+          'photoUrl',
+          'twoFactorEnabled',
+          'autoDelete24h',
+          'redactPii',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /documents/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(docId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidAnalyzedDocument(incoming(), userId, docId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(docId) && isVerifiedUser() && isOwner(userId);
+
+        match /messages/{messageId} {
+          allow get: if isValidId(userId) && isValidId(docId) && isValidId(messageId) && isOwner(userId);
+          allow list: if isValidId(userId) && isValidId(docId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+          allow create: if isValidId(userId)
+            && isValidId(docId)
+            && isValidId(messageId)
+            && isVerifiedUser()
+            && isOwner(userId)
+            && exists(/databases/$(database)/documents/users/$(userId)/documents/$(docId))
+            && isValidChatMessage(incoming(), userId, docId, messageId)
+            && incoming().createdAt == request.time;
+          allow update: if false;
+          allow delete: if isValidId(userId) && isValidId(docId) && isValidId(messageId) && isVerifiedUser() && isOwner(userId);
+        }
+      }
+
+      match /activities/{activityId} {
+        allow get: if isValidId(userId) && isValidId(activityId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(activityId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidActivityItem(incoming(), userId, activityId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(activityId) && isVerifiedUser() && isOwner(userId);
+      }
+    }
+  }
+}
